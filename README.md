@@ -24,7 +24,7 @@ poetry add moderyo
 from moderyo import Moderyo
 
 # Initialize client
-client = Moderyo(api_key="sk_live_xxxxx")
+client = Moderyo(api_key="mod_your_api_key")
 
 # Moderate content
 result = client.moderate("Hello, this is a test message")
@@ -42,7 +42,7 @@ import asyncio
 from moderyo import AsyncModeryo
 
 async def main():
-    client = AsyncModeryo(api_key="sk_live_xxxxx")
+    client = AsyncModeryo(api_key="mod_your_api_key")
     
     result = await client.moderate("Check this content")
     print(result.action)
@@ -68,7 +68,7 @@ for result in results:
 
 ```python
 client = Moderyo(
-    api_key="sk_live_xxxxx",
+    api_key="mod_your_api_key",
     
     # Optional settings
     base_url="https://api.moderyo.com",  # Custom API endpoint
@@ -93,7 +93,7 @@ from moderyo.exceptions import (
     APIError
 )
 
-client = Moderyo(api_key="sk_live_xxxxx")
+client = Moderyo(api_key="mod_your_api_key")
 
 try:
     result = client.moderate("Some content")
@@ -158,7 +158,7 @@ app = FastAPI()
 @app.post("/messages")
 async def create_message(
     content: str,
-    moderation = Depends(ModeryoDep(api_key="sk_live_xxx"))
+    moderation = Depends(ModeryoDep(api_key="mod_your_api_key"))
 ):
     result = await moderation.check(content)
     
@@ -189,7 +189,7 @@ from moderyo.integrations.flask import require_moderation
 app = Flask(__name__)
 
 @app.route('/messages', methods=['POST'])
-@require_moderation(api_key="sk_live_xxx", field='content')
+@require_moderation(api_key="mod_your_api_key", field='content')
 def create_message():
     return jsonify({'status': 'ok'})
 ```
@@ -198,7 +198,7 @@ def create_message():
 
 ```bash
 # Clone repository
-git clone https://github.com/moderyo/moderyo-python.git
+git clone https://github.com/Moderyo/moderyo-python.git
 cd moderyo-python
 
 # Install dependencies
@@ -214,7 +214,14 @@ poetry run mypy moderyo
 
 ## Examples
 
-See the [playground-examples](https://github.com/moderyo/playground-examples/tree/main/python) repository for a complete working FastAPI server example.
+See the [playground-examples](https://github.com/Moderyo/playground-examples/tree/main/python) repository for a complete working FastAPI server example.
+
+## Links
+
+- **PyPI:** [pypi.org/project/moderyo](https://pypi.org/project/moderyo/)
+- **Documentation:** [docs.moderyo.com/sdk/python](https://docs.moderyo.com/sdk/python)
+- **GitHub:** [github.com/Moderyo/moderyo-python](https://github.com/Moderyo/moderyo-python)
+- **Website:** [moderyo.com](https://moderyo.com)
 
 ## License
 
